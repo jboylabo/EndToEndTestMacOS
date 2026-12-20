@@ -1,4 +1,5 @@
 node_modules/
+build/
 .e2e/results/
 .e2e/cache/
 .e2e/sessions/

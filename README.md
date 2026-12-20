@@ -15,7 +15,11 @@ e2e の macOS デスクトップ対応を試すためのサンプルリポジト
 
 ## インストール手順
 
-```bash
+```sh
+npx e2e init
+```
+
+```sh
 npm install --save-dev e2e @e2e-dev/desktop
 ```
 
@@ -97,6 +101,18 @@ xcodebuild -scheme EndToEndTestMacOS -destination 'platform=macOS' \
 ```
 
 ビルド後、`app.appPath` に `build/Build/Products/Debug/EndToEndTestMacOS.app` を指定すると、e2e の desktop ターゲットとして起動・操作できます。
+
+## E2Eテスト
+
+`tests/departure.e2e.ts` は「起動 → 出発時刻を22:00にセット → 開始 → 停止」のシナリオを実行します。
+
+```bash
+npm run test:e2e
+```
+
+- 実行前に上記の xcodebuild で `build/` 以下に `.app` をビルドしておく
+- アクセシビリティ権限が必要(初回は `npx e2e doctor` で確認)
+- 日付ピッカーは `physicalInput`(実ポインタ/キーボード)で操作しているため、テスト中はカーソルが実際に動きます
 
 ## リンク
 

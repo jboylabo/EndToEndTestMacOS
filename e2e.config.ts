@@ -2,6 +2,11 @@ import type { E2EConfig } from 'e2e';
 import { desktop } from '@e2e-dev/desktop';
 
 export default {
-  // Replace com.apple.calculator with your app's bundle id, or set appPath to a built .app.
-  targets: [{ name: 'macos', engine: desktop(), app: { bundleId: 'com.apple.calculator' } }],
+  targets: [
+    {
+      name: 'macos',
+      engine: desktop({ physicalInput: true }),
+      app: { appPath: 'build/Build/Products/Debug/EndToEndTestMacOS.app' },
+    },
+  ],
 } satisfies E2EConfig;
