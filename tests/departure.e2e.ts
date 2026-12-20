@@ -25,6 +25,7 @@ describe('でかけどき', { tags: ['departure'] }, () => {
     // 3. 開始
     await screen.getByRole('button', 'スタート').tap();
     await screen.getByText('22:00 出発').waitFor();
+    await app.screenshot('countdown');
 
     // 4. 停止
     await screen.getByRole('button', '再設定').tap();
